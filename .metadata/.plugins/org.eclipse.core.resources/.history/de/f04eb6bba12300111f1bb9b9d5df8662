@@ -1,0 +1,14 @@
+package com.webfluxservice.service;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class DemoWebFluxService {
+	
+	
+	public String getWelcome() {
+		return " Webflux service ";
+	}
+
+    
+}

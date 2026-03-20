@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webmvcservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webmvcservice
+  template:
+    metadata:
+      labels:
+        app: webmvcservice
+    spec:
+      containers:
+        - name: webmvcservice
+          image: webmvcservice:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081
+          envFrom:
+            - configMapRef:
+                name: hello-configmap      
+            - secretRef:
+                name: hello-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: webfluxservice
+spec:
+  selector:
+    app: webfluxservice
+  ports:
+    - port: 8082
+      targetPort: 8082
+  type: ClusterIP

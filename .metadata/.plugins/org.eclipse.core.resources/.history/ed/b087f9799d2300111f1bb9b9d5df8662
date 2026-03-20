@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: web-client1
+
+server:
+  port: 8082
+

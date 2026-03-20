@@ -1,0 +1,4 @@
+
+
+
+kubectl rollout restart deployment/api-gateway

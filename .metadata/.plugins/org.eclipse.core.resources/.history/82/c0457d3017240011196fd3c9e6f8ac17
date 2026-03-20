@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: webfmvcservice
+  webflux:
+    base-path: /webmvapp
+server:
+  port: 8082

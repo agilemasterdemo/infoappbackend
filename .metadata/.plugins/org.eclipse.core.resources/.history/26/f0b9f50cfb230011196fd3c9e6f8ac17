@@ -1,0 +1,10 @@
+  508  kubectl config current-context
+  509  kubectl get pods
+  510  kubectl get images
+  511  kubectl get services
+  512  kubectl get svc
+
+  541  kubctl image ls
+  542  kubectl apply -f deployment/
+
+kubectl rollout restart deployment/api-gateway

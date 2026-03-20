@@ -1,0 +1,51 @@
+package com.example.web_client.controller;
+
+import org.jspecify.annotations.Nullable;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
+import java.time.Duration;
+
+@RestController
+@CrossOrigin(origins = "http://localhost:5173")
+@RequestMapping("/web-client1")
+public class WebClientController {
+	
+	@GetMapping("/service")
+	public Mono<String> service() {
+		return Mono.delay(Duration.ofSeconds(5))  
+	            .map(i -> "Service API response after delay");
+	}
+	
+    private final WebClient webClient;
+
+    public WebClientController(WebClient.Builder builder) {
+        this.webClient = builder
+                .baseUrl("lb://web-client2")
+                .build();     
+    }
+
+//    @GetMapping("/call")
+//    public Mono<String> callClient2() {
+//        return webClient
+//                .get()
+//                .uri("/web-client2/api")
+//                .retrieve()
+//                .bodyToMono(String.class);   asynocr with web flux
+//                
+//    }
+//   
+    
+    
+    @GetMapping("/call")
+    public String callClient2() {
+        return webClient
+                .get()
+                .uri("/web-client2/api")
+                .retrieve()
+                .bodyToMono(String.class).block();   // sychnoro with MVC approach
+                
+    }
+    
+    
+}

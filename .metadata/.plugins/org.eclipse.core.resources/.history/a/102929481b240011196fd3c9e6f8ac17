@@ -1,0 +1,69 @@
+Apply order reminder
+
+# 1. Shared config
+kubectl apply -f configmap.yml
+kubectl apply -f secret.yml
+
+# 2. Infrastructure first
+kubectl apply -f eureka-server-deployment.yml
+
+# 3. Backend services
+kubectl apply -f webfluxservice.yml
+kubectl apply -f webmvcservice.yml
+
+# 4. Gateway last
+kubectl apply -f api-gateway.yml
+
+
+
+docker image rm api-gateway webfluxservice webmvcservice eureka-server
+
+
+
+
+
+
+
+
+#####    Use scale down or suspend — keeps all config intact, just stops the pods:
+
+Option 1: Scale down to 0 replicas (recommended)
+# Individual services
+kubectl scale deployment webfluxservice --replicas=0
+kubectl scale deployment webmvcservice --replicas=0
+kubectl scale deployment api-gateway --replicas=0
+kubectl scale deployment eureka-server --replicas=0
+
+# OR all deployments at once
+kubectl scale deployment --all --replicas=0
+
+
+###	Start back up again
+
+# Individual services
+kubectl scale deployment webfluxservice --replicas=1
+kubectl scale deployment webmvcservice --replicas=1
+kubectl scale deployment api-gateway --replicas=1
+kubectl scale deployment eureka-server --replicas=1
+
+# OR all at once
+kubectl scale deployment --all --replicas=1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

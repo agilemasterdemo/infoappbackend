@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hello-configmap
+data:
+  APP_DISPLAY_NAME: "sam"
+  SERVER_PORT: "8081"

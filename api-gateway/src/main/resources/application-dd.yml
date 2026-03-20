@@ -1,0 +1,7 @@
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${EUREKA_HOST}:8761/eureka   # ← from ConfigMap
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5

@@ -1,0 +1,19 @@
+package com.webfluxservice.controller;
+
+import org.jspecify.annotations.Nullable;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
+import java.time.Duration;
+
+@RestController
+@RequestMapping("/demowebflux")
+public class DemoWebFluxController {
+	
+	@GetMapping("/hello")
+	public String service() {
+		return "Service API response after delay";
+	}
+
+    
+}

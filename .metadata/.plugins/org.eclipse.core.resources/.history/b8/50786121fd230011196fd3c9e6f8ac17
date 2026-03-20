@@ -1,0 +1,55 @@
+kubectl config current-context
+
+kubectl get pods --all-namespaces
+kubectl get pods --all-namespaces | grep <app-name>
+kubectl get deployments --all-namespaces
+kubectl config view --minify --output 'jsonpath={..namespace}'
+If empty → you're using default namespace
+
+kubectl get pods
+kubectl get images
+kubectl get services
+kubectl get svc
+
+kubctl image ls
+
+$ kubectl apply -f k8s/
+deployment.apps/api-gateway unchanged
+service/api-gateway unchanged
+configmap/hello-configmap unchanged
+deployment.apps/eureka-server unchanged
+service/eureka-server unchanged
+secret/hello-secret configured
+deployment.apps/webfluxservice unchanged
+service/webfluxservice configured
+
+
+
+
+docker build --no-cache -t api-gateway:latest .
+
+kubectl rollout restart deployment/api-gateway
+
+
+
+####
+kubectl describe deployment webfluxservice | grep Image
+
+
+##### LOGS 
+kubectl logs deployment/webfluxservice
+kubectl logs deployment/api-gateway
+
+kubectl logs deployment/eureka-server | grep "started on port"
+
+
+#####  DELETE	#########
+kubectl delete deployment gateway-deploy service-a-deploy service-b-deploy
+kubectl delete svc gateway-svc service-a-svc service-b-svc
+
+
+kubectl delete pod -l app=webfluxservice
+
+
+
+

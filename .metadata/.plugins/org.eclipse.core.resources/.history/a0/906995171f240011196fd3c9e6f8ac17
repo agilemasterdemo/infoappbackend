@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: webfluxservice
+  webflux:
+    base-path: /webfluxapp        # ← WebFlux uses base-path (not servlet context-path)
+
+server:
+  port: 8082

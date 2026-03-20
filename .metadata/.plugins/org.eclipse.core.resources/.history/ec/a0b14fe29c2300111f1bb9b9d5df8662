@@ -1,0 +1,11 @@
+package com.webfluxservice.service;
+
+public class DemoWebFluxService {
+	
+	
+	public String service() {
+		return "Service API response after delay";
+	}
+
+    
+}

@@ -1,0 +1,17 @@
+# Define local values
+EUREKA_HOST: localhost
+DB_PASSWORD: localpassword
+APP_SECRET_MESSAGE: "This is a secret from Kubernetes!"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${EUREKA_HOST}:8761/eureka    # ← localhost # ← uses above value
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    root: DEBUG

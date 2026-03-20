@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    default: local 	
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: webmvcservice
+              uri: lb://webmvcservice
+              predicates:
+                - Path=/webmvcapp/**
+            - id: webfluxservice
+              uri: lb://webfluxservice
+              predicates:
+                - Path=/webfluxapp/**

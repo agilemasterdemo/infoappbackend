@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: webfluxservice
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+#app:
+#  display:
+#    name: ${APP_DISPLAY_NAME:World}           # from ConfigMap
+#  secret:
+#    message: ${APP_SECRET_MESSAGE:No secret}  # from Secret

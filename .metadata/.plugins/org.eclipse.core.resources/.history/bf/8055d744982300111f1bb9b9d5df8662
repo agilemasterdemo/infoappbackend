@@ -1,0 +1,23 @@
+server:
+  port: 7000
+ 
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: hello-world-service
+              uri: lb://HELLO-WORLD-SERVICE
+              predicates:
+                - Path=/hello/**
+ 
+eureka:
+  client:
+    service-url:
+      defaultZone: http://service-registry:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5

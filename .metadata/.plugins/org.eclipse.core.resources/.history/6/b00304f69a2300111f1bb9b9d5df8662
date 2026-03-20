@@ -1,0 +1,25 @@
+server:
+  port: 8080
+ 
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: webmvcservice
+              uri: lb://webmvcservice
+              predicates:
+                - Path=/demo/**
+ 
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5	
+		
+		

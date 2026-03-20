@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: webmvcservice
+              uri: lb://webmvcservice
+              predicates:
+                - Path=/webmvcapp/**
+            - id: webfluxservice
+              uri: lb://webfluxservice
+              predicates:
+                - Path=/webfluxapp/**

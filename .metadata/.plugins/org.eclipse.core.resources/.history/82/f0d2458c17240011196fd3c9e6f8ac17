@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: webfluxservice
+  webflux:
+    base-path: /webfluxapp
+server:
+  port: 8082

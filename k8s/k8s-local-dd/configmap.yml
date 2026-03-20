@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hello-configmap
+data:
+  SPRING_PROFILES_ACTIVE: "dd"        # ← dd profile = application-dd.yml
+  EUREKA_HOST: "eureka-server"

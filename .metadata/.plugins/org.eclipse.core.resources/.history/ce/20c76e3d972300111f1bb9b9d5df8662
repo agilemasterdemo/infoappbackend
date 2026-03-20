@@ -1,0 +1,2 @@
+spring.application.name=webmvcservice
+server.port=7001

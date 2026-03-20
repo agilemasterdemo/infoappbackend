@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  threads:
+    virtual:
+      enabled: true
+  cloud:
+    gateway:
+      # In Spring Boot 4.0.2, the 'server.webflux' prefix is required for the reactive starter
+      server:
+        webflux:
+          routes:
+            - id: hello-service
+              uri: lb://hello-service
+              predicates:
+                - Path=/hello/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
